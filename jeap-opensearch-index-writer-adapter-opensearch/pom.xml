@@ -7,7 +7,7 @@
     <parent>
         <groupId>ch.admin.bit.jeap</groupId>
         <artifactId>jeap-opensearch-index-writer-service</artifactId>
-        <version>9.3.0-SNAPSHOT</version>
+        <version>9.4.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>jeap-opensearch-index-writer-adapter-opensearch</artifactId>
@@ -65,7 +65,7 @@
             <dependency>
                 <groupId>org.apache.httpcomponents.client5</groupId>
                 <artifactId>httpclient5</artifactId>
-                <version>5.6.5</version>
+                <version>5.6.6</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
