@@ -3,8 +3,10 @@ package ch.admin.bit.jeap.opensearch.indexwriter.adapter.opensearch;
 import ch.admin.bit.jeap.opensearch.indexwriter.domain.maintenance.acceptance.JobTargetNotConcreteException;
 import ch.admin.bit.jeap.opensearch.indexwriter.domain.indexing.writer.IndexTemplateSettings;
 import ch.admin.bit.jeap.opensearch.indexwriter.domain.maintenance.acceptance.PolicyCheckOutcome;
+import org.apache.hc.client5.http.impl.DefaultSchemePortResolver;
 import org.apache.hc.client5.http.impl.async.HttpAsyncClientBuilder;
 import org.apache.hc.client5.http.impl.nio.PoolingAsyncClientConnectionManagerBuilder;
+import org.apache.hc.client5.http.impl.routing.DefaultRoutePlanner;
 import org.apache.hc.client5.http.ssl.ClientTlsStrategyBuilder;
 import org.apache.hc.client5.http.ssl.NoopHostnameVerifier;
 import org.apache.hc.core5.http.HttpHost;
@@ -202,7 +204,10 @@ class IsmAppliedPolicyInspectorSecuredIT {
         return new OpenSearchClient(ApacheHttpClient5TransportBuilder
                 .builder(new HttpHost("https", OPENSEARCH.getHost(), OPENSEARCH.getMappedPort(9200)))
                 .setMapper(new JacksonJsonpMapper(jsonMapper))
+                // Connect directly: since httpclient5 5.7 the builder uses the JVM proxy settings by default,
+                // and the CI proxy does not reach the container's Docker host address
                 .setHttpClientConfigCallback((HttpAsyncClientBuilder b) -> b
+                        .setRoutePlanner(new DefaultRoutePlanner(DefaultSchemePortResolver.INSTANCE))
                         .setConnectionManager(PoolingAsyncClientConnectionManagerBuilder.create().setTlsStrategy(tls).build())
                         .setDefaultHeaders(List.of(new BasicHeader("Authorization", "Basic " + basic))))
                 .build());
