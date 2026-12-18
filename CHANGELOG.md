@@ -10,6 +10,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Dependencies
 - **ch.admin.bit.jeap:jeap-spring-boot-parent**: 42.7.0 → 43.3.0 (major)
 - **org.apache.httpcomponents.client5:httpclient5**: 5.6.6 → 5.7 (minor)
+- **org.apache.httpcomponents.core5:httpcore5**, **httpcore5-h2**: 5.4.4 → 5.5.1 in the OpenSearch adapter (required by httpclient5 5.7)
 
 ## [9.4.0] - 2026-12-13
 

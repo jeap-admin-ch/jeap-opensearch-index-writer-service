@@ -67,6 +67,17 @@
                 <artifactId>httpclient5</artifactId>
                 <version>5.7</version>
             </dependency>
+            <!-- httpclient5 5.7 requires httpcore5 5.5.x; the parent BOM manages httpcore5 5.4.4. -->
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5</artifactId>
+                <version>5.5.1</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents.core5</groupId>
+                <artifactId>httpcore5-h2</artifactId>
+                <version>5.5.1</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
